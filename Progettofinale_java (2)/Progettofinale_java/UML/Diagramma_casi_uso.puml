@@ -1,0 +1,15 @@
+@startuml
+
+actor Utente
+actor "Sistema Pagamento" as Pagamento
+
+Utente --> (Registrazione)
+Utente --> (Login)
+Utente --> (Visualizza partite)
+Utente --> (Seleziona posto)
+Utente --> (Acquista biglietto)
+
+(Acquista biglietto) --> (Effettua pagamento)
+Pagamento --> (Effettua pagamento)
+
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+
+start
+
+:Seleziona partita;
+:Seleziona posto;
+
+if (Posto disponibile?) then (Si)
+  :Pagamento;
+  
+  if (Pagamento riuscito?) then (Si)
+    :Biglietto confermato;
+  else (No)
+    :Biglietto annullato;
+  endif
+
+else (No)
+  :Riprova;
+endif
+
+stop
+
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+actor Utente
+participant Sistema
+participant Biglietto
+participant Pagamento
+
+Utente -> Sistema : login()
+Sistema -> Utente : conferma login
+
+Utente -> Sistema : acquistaBiglietto()
+Sistema -> Biglietto : genera biglietto
+Sistema -> Pagamento : crea pagamento
+Utente -> Pagamento : effettua pagamento
+Pagamento --> Sistema : conferma pagamento
+Sistema --> Utente : invia biglietto PDF
+@enduml

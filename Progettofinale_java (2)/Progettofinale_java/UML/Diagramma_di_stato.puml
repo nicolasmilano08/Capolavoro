@@ -1,0 +1,19 @@
+@startuml
+
+[*] --> Creato
+
+Creato --> Prenotato : selezione posto
+
+Prenotato --> Pagato : pagamento riuscito
+Prenotato --> Annullato : errore / rinuncia
+
+Pagato --> Emesso : conferma biglietto
+
+Emesso --> Utilizzato : ingresso stadio
+Emesso --> Scaduto : partita terminata
+
+Annullato --> [*]
+Utilizzato --> [*]
+Scaduto --> [*]
+
+@enduml

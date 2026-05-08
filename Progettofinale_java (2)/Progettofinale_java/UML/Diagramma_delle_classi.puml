@@ -1,0 +1,49 @@
+@startuml
+
+class Utente {
+id: int
+nome: string
+email: string
+password: string
+}
+
+class Biglietto {
+id: int
+prezzo: float
+stato: string
+}
+
+class Partita {
+id: int
+data: datetime
+squadraCasa: string
+squadraOspite: string
+}
+
+class Stadio {
+nome: string
+citt�: string
+postiTotali: int
+}
+
+class Posto {
+numero: int
+settore: string
+disponibile: boolean
+}
+
+class Pagamento {
+id: int
+importo: float
+metodo: string
+stato: string
+}
+
+Utente "1" -- "*" Biglietto
+Biglietto -- Partita
+Partita -- Stadio
+Stadio "1" -- "*" Posto
+Biglietto -- Posto
+Biglietto -- Pagamento
+
+@enduml
